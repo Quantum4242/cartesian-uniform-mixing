@@ -58,5 +58,8 @@
     "lean/ClawExceptions.lean": "543fcf4365972f403938ac8f754f7ad3aa7e36dca5cebf727df5efba50bde78e",
     "lean/ClawNine.lean": "1e300a2eb13e36aaba9948d2aada367a39ef1f9daa8236ab99aed75c02e800a6",
     "lean/WeightedFinal.lean": "58eade3a516620c98b48bf116a773c202e51a1b4eacc11c02bc315cbe48c235a"
-  }
+  },
+  "standalone_clean_GitHub_run": 52325847312,
+  "standalone_clean_GitHub_conclusion": "success",
+  "illustrations": "scripts/draw_figures.py; two original vector PDFs; manuscript changes only, Lean unchanged"
 }

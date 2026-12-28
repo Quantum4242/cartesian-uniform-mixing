@@ -8,6 +8,7 @@
 \renewcommand{\abstractname}{摘要}
 }
 \usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,placeins,needspace}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[hidelinks,pdfauthor={},pdftitle={完全图与完全二部图笛卡尔积上的均匀平均混合}]{hyperref}
 \renewcommand{\proofname}{证明}
@@ -17,7 +18,7 @@
 \newcommand{\E}{\mathbb E}
 \title{完全图与完全二部图笛卡尔积上的均匀平均混合}
 \author{}
-\date{2026年12月28日·投稿候选稿}
+\date{2026年12月28日}
 \setlength{\emergencystretch}{4em}
 \begin{document}
 \maketitle
@@ -58,12 +59,21 @@ M=Y_m+\frac{m-2+2\cos x}{m}(I-Y_m).
 \]
 对角条件由行和为一推出。若两部至少有两个顶点，则 $u=v$ 且 $1-u/2\ge0$，只剩 $C_4=K_{2,2}$，此时 $c=0$。若 $u=1,v\ge2$，有 $\E c^2=1/(v+1)$、$\E c=1-v/2$；非负方差排除 $v\ge4$。$P_3$ 的目标为 $(0,1/3)$，$K_{1,3}$ 强制 $c=-1/2$。完全二部图恰有 $K_2,P_3,C_4,K_{1,3}$ 可行。
 
-记五类基本记号为
+图\ref{fig:factors}总结六种基本图的结构及其不同的时间条件。记五类基本记号为
 \[E=K_2,\quad T=K_3,\quad P=P_3,\quad Q\in\{K_4,C_4\},\quad S=K_{1,3}.\]
 其自然频率分别为 $2a,3a,\sqrt2 a,4a,\sqrt3 a$，其中 $C_4$ 相位倍增以共用 $K_4$ 时钟。$E,T,P$ 的有限余弦矩从零阶开始分别为
 \[(1,0),\qquad(1,-1/2),\qquad(1,0,-1/3).\]
 它们的观测矩阵系数线性独立，故联合目标等价于各相关联合余弦矩均为边缘目标矩的乘积。可用非负均值一相位密度 $1,1-\cos x,1-\tfrac23\cos2x$。$Q$ 强制相位为正奇数倍 $\pi$，$S$ 强制相位为 $2\pi h/3$，$h>0,3\nmid h$。
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/elementary-factors.pdf}
+\caption{具有均匀平均混合的六种基本因子。$x=\omega t$，$a$ 为边权。上排蓝色为平均余弦矩条件，下排赭色为混合概率律支撑集上的强制相位。$K_4$ 的交叉边不表示额外顶点。}
+\label{fig:factors}
+\end{figure}
+
+\FloatBarrier
+\Needspace{20\baselineskip}
 \section{正方向权重的双因子分类}
 \begin{theorem}\label{thm:pairs}
 设 $r=\omega_2/\omega_1>0$ 为有序因子对的自然频率比。有理时写作既约 $p/q$，另有说明者除外。下表为 UAM 的全部情形。反向时用 $1/r$，其他完全图、完全二部图因子由边缘条件排除。
@@ -128,8 +138,16 @@ g(t)=(1-\cos3t)(1-\tfrac23\cos(2\sqrt2t)).
 整数频率与 $\sqrt2$ 频率无非平凡交叉关系，正交性给出联合矩，引理\ref{lem:sample}实现有限时间律。仅第一时钟存在时，所有 $Q,E$ 瞬时均匀，剩余 $T$ 余弦取 $\pm1/\sqrt2$，可构造均值 $-1/2$ 的剩余类律。每个对应子网格上的 $P$ 相位步长为 $2\pi\sqrt2$，由消零引理取条件律。仅第二时钟存在时，$T$ 均匀，剩余 $E$ 的余弦跨零，可取均值零的剩余类律，再构造条件 $P$ 律。仅第三时钟存在时，在 $h=1+3j$ 上爪图均匀；$1,1/\sqrt3,\sqrt2/\sqrt3$ 有理线性无关，剩余因子的有限 Fourier 模式无非零混叠，适用同样的密度法。每种情形强制因子的矩阵为常数，活跃矩空间含归一化维数至多 $2\cdot2\cdot3=12$，有限凸组合压缩至至多十二个实际时刻。
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/product-obstructions.pdf}
+\caption{普通无权笛卡尔积的例子。两种颜色的边区分因子方向。(a) $K_2\square P_3$ 具有 UAM；(b) $P_3\square P_3$ 由于重复余弦矩约束而不具有 UAM；(c) 四因子乘积 $K_2^{\square2}\square K_3^{\square2}$ 同时强制时钟 $A,B$。圆点表示 $0<t/\pi\le2$ 内的允许时刻；不相交的证明适用于全部正时间。}
+\label{fig:products}
+\end{figure}
+
+\FloatBarrier
 \section{范围}
-上述分类将无限多个正权重与无权乘积阶数归约为有限矩条件。例如 $K_2^{\square2}\square K_3^{\square2}$ 的每个双因子子乘积均具有 UAM（定理\ref{thm:pairs}），但两个强制时钟同时激活，因此整个乘积不能 UAM（定理\ref{thm:unweighted}）。证明无需图规模枚举或超越数猜想。任意图及多个独立加权因子的完整分类仍待研究。
+图\ref{fig:products}给出无权乘积的正反例及不相容时钟。上述分类将无限多个正权重与无权乘积阶数归约为有限矩条件。例如 $K_2^{\square2}\square K_3^{\square2}$ 的每个双因子子乘积均具有 UAM（定理\ref{thm:pairs}），但两个强制时钟同时激活，因此整个乘积不能 UAM（定理\ref{thm:unweighted}）。证明无需图规模枚举或超越数猜想。任意图及多个独立加权因子的完整分类仍待研究。
 
 \appendix
 \section{有理非负多项式证书}\label{app:bernstein}
@@ -149,7 +167,7 @@ P,T&3/1&1&19\\P,T&4/1&2&13\\P,T&1/2&1&41\\P,T&3/2&1&17\\E,T&1/2&1&11\\\bottomrul
 线性规划用于寻找系数，最终证明只依据精确有理恒等式与非负多项式。六个爪图例外由定理\ref{thm:pairs}的显式相位律处理。
 
 \section*{形式化验证与 AI 声明}
-主要有限律定理为 \nolinkurl{elementary_cartesian_iff} 和 \nolinkurl{weighted_elementary_pair_iff}。个别因子规模排除与边缘化另有形式化证明。冻结源码使用 Lean 4.36.0，共49个模块、5880行（含复用394行）；本地全新编译与官方内核重放49个模块均通过，154项显式公理报告仅含标准公理。独立 GitHub Actions 全新复验（52321547335）亦全部通过49个模块及154项公理报告。正文中对任意 Borel 律的排除论证及十二时刻压缩属于解析部分，与有限律形式化陈述区分，未声称所有正文已经形式化。尚无期刊同行评审或穷尽优先权核查。本工作在数学探索、推导、文献检索、形式化、精确计算、验证与写作过程中大量使用 OpenAI ChatGPT（包括 Dot 助手）与 Codex。既有成果保留原作者归属。
+主要有限律定理为 \nolinkurl{elementary_cartesian_iff} 和 \nolinkurl{weighted_elementary_pair_iff}。个别因子规模排除与边缘化另有形式化证明。冻结源码使用 Lean 4.36.0，共49个模块、5880行（含复用394行）；本地全新编译与官方内核重放49个模块均通过，154项显式公理报告仅含标准公理。独立 GitHub Actions 全新复验（52321547335及独立仓库52325847312）亦全部通过49个模块及154项公理报告。正文中对任意 Borel 律的排除论证及十二时刻压缩属于解析部分，与有限律形式化陈述区分，未声称所有正文已经形式化。尚无期刊同行评审或穷尽优先权核查。本工作在数学探索、推导、文献检索、形式化、精确计算、验证与写作过程中大量使用 OpenAI ChatGPT（包括 Dot 助手）与 Codex。既有成果保留原作者归属。
 
 \begin{thebibliography}{99}
 \bibitem{BCM} P. Baptista, G. Coutinho and V. Marques, Unexpected averages of mixing matrices, \emph{Quantum Information Processing} 23 (2024), 272. \href{https://doi.org/10.1007/s11128-024-04480-0}{doi:10.1007/s11128-024-04480-0}.

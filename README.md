@@ -1,6 +1,6 @@
 # Uniform Average Mixing on Cartesian Products of Complete and Complete Bipartite Graphs
 
-Bilingual research manuscript and Lean 4 reproducibility package. This is a research contribution, not a peer-reviewed journal publication.
+Bilingual research manuscript and Lean 4 reproducibility package. The two vector figures show the six elementary graph factors and example product obstructions. This is a research contribution, not a peer-reviewed journal publication.
 
 ## Problem and result
 
@@ -30,6 +30,8 @@ Linux, bash, git, curl, tar with zstd, Python 3 and network access to the pinned
 bash scripts/verify.sh
 ```
 
-The script downloads the pinned Lean 4.36.0 toolchain and Mathlib dependencies, compiles all 49 project modules in a **fresh** directory, runs the official leanchecker for each, checks 154 explicit standard-only axiom reports and executes exact rational certificate and table checks. It does not reuse project oleans. The previously verified local log is [artifacts/fresh-local-49.log](artifacts/fresh-local-49.log). The script caches only dependencies.
+The script downloads the pinned Lean 4.36.0 toolchain and Mathlib dependencies, compiles all 49 project modules in a **fresh** directory, runs the official leanchecker for each, checks 154 explicit standard-only axiom reports and executes exact rational certificate and table checks. It does not reuse project oleans. The independent standalone clean CI at run 52325847312 also passed. The previously verified local log is [artifacts/fresh-local-49.log](artifacts/fresh-local-49.log). The script caches only dependencies.
 
 OpenAI ChatGPT (including Dot) and Codex substantially assisted mathematical exploration, proof, literature review, exact computation, formalization, verification and writing. The manuscripts are anonymous; repository account identity is not an author byline.
+
+To regenerate the original vector illustrations, run `python3 scripts/draw_figures.py` with Matplotlib installed.

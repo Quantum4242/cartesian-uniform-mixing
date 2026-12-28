@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{graphicx,placeins,needspace}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[hidelinks,pdfauthor={},pdftitle={Uniform Average Mixing on Cartesian Products of Complete and Complete Bipartite Graphs}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -18,7 +19,7 @@
 \newcommand{\tr}{\operatorname{tr}}
 \title{Uniform Average Mixing on Cartesian Products of Complete and Complete Bipartite Graphs}
 \author{}
-\date{Submission candidate -- 28 December 2026}
+\date{28 December 2026}
 \setlength{\emergencystretch}{4em}
 \begin{document}
 \maketitle
@@ -64,13 +65,22 @@ For $K_{u,v}$ put $n=u+v$, $x=\sqrt{uv}\,a t$ and $c=\cos x$. Its unitary is obt
 \end{equation}
 The diagonal conditions follow because rows sum to one. If both parts have size at least two, they must be equal and then $1-u/2\ge0$ gives $u=v=2$. In that case $c=0$ almost surely and these are exactly the IUM times. If $u=1,v\ge2$, the requirements become $\E c^2=1/(v+1)$ and $\E c=1-v/2$. Nonnegative variance excludes $v\ge4$. For $v=2$ the target $(0,1/3)$ for $(c,c^2)$ is strictly in the moment hull interior; for $v=3$ variance zero forces $c=-1/2$. Together with $K_{1,1}$, this is precisely the list $K_2,P_3,K_{1,3},C_4$. The four positive examples and an earlier exclusion for $u+v>7$ are in \cite[Proposition 9 and Section 3]{BCM}; the moment argument here also excludes the remaining sizes.
 
-For the rest of the article let $E=K_2$, $T=K_3$, $P=P_3$, $Q=K_4$ or $C_4$, $S=K_{1,3}$. Natural phase frequencies for edge weight $a$ are respectively $2a,3a,\sqrt2 a,4a,\sqrt3 a$. In $Q=C_4$ we have doubled the phase in \eqref{eq:bip} so it has identical forced-clock requirements to $K_4$. Write $x$ for the corresponding phase. The robust factors have target cosine moment vectors
+Figure~\ref{fig:factors} summarizes the six graph structures and their different time requirements. For the rest of the article let $E=K_2$, $T=K_3$, $P=P_3$, $Q=K_4$ or $C_4$, $S=K_{1,3}$. Natural phase frequencies for edge weight $a$ are respectively $2a,3a,\sqrt2 a,4a,\sqrt3 a$. In $Q=C_4$ we have doubled the phase in \eqref{eq:bip} so it has identical forced-clock requirements to $K_4$. Write $x$ for the corresponding phase. The robust factors have target cosine moment vectors
 \begin{equation}\label{eq:moments}
  E:(1,0),\qquad T:(1,-1/2),\qquad P:(1,0,-1/3)
 \end{equation}
 at successive orders $0,1,\ldots$. For $P$ the probability coefficients of $1,\cos x,\cos2x$ are linearly independent: the first has nonzero row sums, the second changes the difference of leaf return and leaf transfer, and the third changes center return. The analogous two coefficients of $E,T$ are independent. Thus their tensor-product target is equivalent to all product cosine moments factoring according to \eqref{eq:moments}. Nonnegative mean-one torus densities realizing these moments are $1$, $1-\cos x$, $1-\tfrac23\cos2x$ respectively (the second vanishes only at isolated points).
 For $Q$ the uniform factor is forced at $x=h\pi$ with $h$ odd positive, and for $S$ at $x=2\pi h/3$ with $h$ positive not divisible by three. All these times yield an exactly uniform factor matrix.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/elementary-factors.pdf}
+\caption{The six elementary factors that admit UAM. Write $x=\omega t$ and let $a$ be the edge weight. Blue (top): the conditions are averaged cosine moments. Ochre (bottom): the phase is forced on the support of any mixing law. The crossed edges in $K_4$ do not introduce an additional vertex.}
+\label{fig:factors}
+\end{figure}
+
+\FloatBarrier
+\Needspace{20\baselineskip}
 \section{All positively weighted elementary pairs}
 \begin{theorem}\label{thm:pairs}
 For an ordered pair of elementary factors write $r=\omega_2/\omega_1>0$ for the ratio of their natural frequencies. If $r$ is rational, write $r=p/q$ in lowest terms unless specified otherwise. The following tables give all exact UAM cases, including arbitrary irrational weights; for a reversed order replace $r$ by $1/r$. All other complete or complete bipartite factors rule out UAM via their marginal.
@@ -158,8 +168,16 @@ If the second clock alone is present, all $T$ factors are uniform there. At most
 If the third clock alone is present, all $S$ factors are uniform on the progression $h=1+3j$. On that progression the pair $(t_{\rm obs},\sqrt2 t_{\rm obs})$ is dense modulo $2\pi$ in the two-torus, since $1,1/\sqrt3,\sqrt2/\sqrt3$ are rationally independent. There are no nonzero aliases in the finite Fourier list, so the same product-density construction and Lemma~\ref{lem:sample} apply to the remaining $E,T,P$ factors (at most one each). This proves all affirmative cases. In every construction the forced factors have constant uniform matrices and the active tensor moment space has dimension at most $2\cdot2\cdot3=12$ including normalization. Carath\'eodory yields at most twelve actual times.
 \end{proof}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/product-obstructions.pdf}
+\caption{Examples for ordinary unweighted Cartesian products. Edges of different factor directions are distinguished by color. (a) $K_2\square P_3$ admits UAM; (b) $P_3\square P_3$ does not, by its repeated cosine constraint. (c) The four-factor product $K_2^{\square2}\square K_3^{\square2}$ makes clocks $A$ and $B$ compulsory. The dots show the two disjoint sets of allowed $t/\pi$ in $0<t/\pi\le2$; the no-intersection proof holds on the entire positive time line.}
+\label{fig:products}
+\end{figure}
+
+\FloatBarrier
 \section{Scope and verification}
-The classification reduces infinitely many positive weights and unweighted product orders to exact finite moment conditions. For example, $K_2^{\square2}\square K_3^{\square2}$ has UAM for every two-factor subproduct by Theorem~\ref{thm:pairs}, but the entire product has no UAM because both the first and second forced clocks are active in Theorem~\ref{thm:unweighted}. In particular the forced clocks show why individually feasible factors may be jointly infeasible. Neither graph-size enumeration nor a conditional transcendence conjecture is needed. The broader exact classification for arbitrary graphs and for arbitrary independently weighted multi-factor products remains open.
+Figure~\ref{fig:products} illustrates the contrasting unweighted examples and the incompatible clocks. The classification reduces infinitely many positive weights and unweighted product orders to exact finite moment conditions. For example, $K_2^{\square2}\square K_3^{\square2}$ has UAM for every two-factor subproduct by Theorem~\ref{thm:pairs}, but the entire product has no UAM because both the first and second forced clocks are active in Theorem~\ref{thm:unweighted}. In particular the forced clocks show why individually feasible factors may be jointly infeasible. Neither graph-size enumeration nor a conditional transcendence conjecture is needed. The broader exact classification for arbitrary graphs and for arbitrary independently weighted multi-factor products remains open.
 
 \appendix
 \section{Rational positive polynomial certificates}\label{app:bernstein}
@@ -191,7 +209,7 @@ E,T&1/2&1&11\\\bottomrule
 The search for these sparse coefficients used linear programming; the proof uses solely exact rational checks and nonnegative polynomials, not numerical feasibility. The six claw exceptional laws are covered by the proof of Theorem~\ref{thm:pairs} without this search.
 
 \section*{Formalization and AI assistance}
-The main finite-law results correspond to the following two Lean statements:\par\noindent\nolinkurl{elementary_cartesian_iff}\par\noindent\nolinkurl{weighted_elementary_pair_iff}\par Individual size obstructions and marginalization are proved separately. The frozen Lean~4.36.0 source contains 49 modules and 5,880 lines, including three reused modules (394 lines). A fresh local build and official checker replay passed all 49 modules, with 154 explicit standard-only axiom reports. A separate fresh GitHub Actions run (52321547335) also passed all 49 modules and the 154-report audit. Analytic extensions in the text, including the exclusion of arbitrary Borel laws and the twelve-time compression bound, are distinguished from the finite-law formal statements; this draft does not claim all prose is formalized. External journal review and exhaustive priority confirmation are not claimed. OpenAI ChatGPT (including the Dot assistant) and Codex were used substantially in mathematical exploration, derivation, literature review, formalization, exact computations, verification and manuscript preparation. Prior authors' results are attributed to their sources.
+The main finite-law results correspond to the following two Lean statements:\par\noindent\nolinkurl{elementary_cartesian_iff}\par\noindent\nolinkurl{weighted_elementary_pair_iff}\par Individual size obstructions and marginalization are proved separately. The frozen Lean~4.36.0 source contains 49 modules and 5,880 lines, including three reused modules (394 lines). A fresh local build and official checker replay passed all 49 modules, with 154 explicit standard-only axiom reports. Separate fresh GitHub Actions runs (52321547335 and 52325847312, the latter in the standalone repository) also passed all 49 modules and the 154-report audit. Analytic extensions in the text, including the exclusion of arbitrary Borel laws and the twelve-time compression bound, are distinguished from the finite-law formal statements; this manuscript does not claim all prose is formalized. External journal review and exhaustive priority confirmation are not claimed. OpenAI ChatGPT (including the Dot assistant) and Codex were used substantially in mathematical exploration, derivation, literature review, formalization, exact computations, verification and manuscript preparation. Prior authors' results are attributed to their sources.
 \begin{thebibliography}{99}
 \bibitem{BCM} P. Baptista, G. Coutinho and V. Marques, Unexpected averages of mixing matrices, \emph{Quantum Information Processing} 23 (2024), 272. \href{https://doi.org/10.1007/s11128-024-04480-0}{doi:10.1007/s11128-024-04480-0}.
 \bibitem{CG} G. Coutinho and K. Guo, Selected open problems in continuous-time quantum walks, \emph{Special Matrices} 12 (2024), 20240025. \href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
