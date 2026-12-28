@@ -1,0 +1,12 @@
+cert_pp_3_1 9 exact joint moments; polynomial identity, mass, positivity passed
+cert_pp_3_2 9 exact joint moments; polynomial identity, mass, positivity passed
+cert_pp_4_1 9 exact joint moments; polynomial identity, mass, positivity passed
+cert_pp_4_3 9 exact joint moments; polynomial identity, mass, positivity passed
+cert_pe_3_1 6 exact joint moments; polynomial identity, mass, positivity passed
+cert_pe_4_1 6 exact joint moments; polynomial identity, mass, positivity passed
+cert_pt_3_1 6 exact joint moments; polynomial identity, mass, positivity passed
+cert_pt_4_1 6 exact joint moments; polynomial identity, mass, positivity passed
+cert_pt_1_2 6 exact joint moments; polynomial identity, mass, positivity passed
+cert_pt_3_2 6 exact joint moments; polynomial identity, mass, positivity passed
+cert_et_1_2 4 exact joint moments; polynomial identity, mass, positivity passed
+PASS 11 certificates; 76 exact joint moments

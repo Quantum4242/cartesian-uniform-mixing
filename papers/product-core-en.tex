@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Uniform Average Mixing on Cartesian Products of Complete and Complete Bipartite Graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Uniform Average Mixing on Cartesian Products of Complete and Complete Bipartite Graphs}
+\author{}
+\date{Submission candidate -- 28 December 2026}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify uniform average mixing of continuous-time quantum walks on Cartesian products of nontrivial complete and complete bipartite graphs. The observation time is drawn from one common law, rather than independently for each factor. For arbitrary unweighted Cartesian powers and products, existence is determined by a count condition involving three incompatible forced clocks. For two factors with arbitrary strictly positive direction weights, existence is characterized by explicit frequency-ratio and divisibility conditions. The proofs combine tensor moment identities, exact finite Fourier cancellation, rational positive polynomial certificates and modular phase lifting. The two elementary classification theorems and their finite-time constructions are verified in Lean~4. All affirmative cases use finitely many actual positive observation times.
+\end{abstract}
+
+\section{Introduction}
+For a real symmetric Hamiltonian $H$ on $n$ vertices, set
+\[
+ U_H(t)=e^{itH},\qquad M_H(t)=U_H(t)\circ\overline{U_H(t)},\qquad Y_n=J_n/n .
+\]
+Uniform average mixing (UAM) asks for a Borel probability law on $t>0$ with $\E M_H(t)=Y_n$. The same law must work for every starting vertex. Although the existence statements use strictly positive times, all negative cases below also exclude laws on the whole real line: the necessary moment equalities hold at every real time, and the forced clocks never include time zero. This differs from instantaneous uniform mixing (IUM), which uses a single time, and from long-window Ces\`aro averaging. Our affirmative constructions always give finite time laws. Our necessary conditions apply to arbitrary probability laws, without a smoothness requirement.
+
+Baptista, Coutinho and Marques \cite{BCM} introduced general sampling distributions in this setting. Their Theorem 8 classifies complete graphs, Proposition 9 bounds the size of possible complete bipartite examples, and Corollary 10 settles $P_3$. Their Section 5 explicitly studies Cartesian products, including a trace-covariance formula and a no-go result for $K_5\square K_5$. These are direct antecedents to the present analysis, not new results here. The broader research program is Open Problem 4.6 of Coutinho and Guo \cite{CG}. Kang's Theorem S26 \cite{KangPath} establishes the Cartesian marginal and covariance formulation and proves that a Cartesian square admits UAM exactly when its factor admits IUM. Our repeated-factor obstructions are special cases of that result; the new classification concerns the interplay of different clocks and arbitrary positive two-factor ratios. Kang's moment methods for strongly regular graphs \cite{Kang} and Viren's path certificates \cite{Viren} provide complementary examples. Instantaneous mixing of graph products and association schemes is treated in \cite{Best,Godsil}; the weighted universal-mixing problem in \cite{Carlson} is different from fixing the direction weights and varying only the common time law.
+
+For $H(a)=\sum_{i=1}^d a_i H_i^{(i)}$ on the Cartesian product, where $a_i>0$ and each lifted matrix acts on its factor, commutation gives
+\begin{equation}\label{eq:product}
+ M_{H(a)}(t)=\bigotimes_{i=1}^d M_{H_i}(a_i t).
+\end{equation}
+Marginalizing outputs and averaging inputs in the other factors recovers the factor mixing matrix; hence UAM of the product implies UAM of every factor with the same sampling law. Marginals alone do not control the mixed moments. We classify all unweighted products of complete and complete bipartite factors and all two-factor products of these graph classes with positive direction weights. We do not claim a classification of products of arbitrary graphs or arbitrarily many independently weighted factors.
+
+\section{Exact finite Fourier sampling}
+\begin{lemma}\label{lem:sample}
+Given finitely many nonzero real frequencies, there is a probability law at finitely many strictly positive actual times whose complex Fourier moments at all those frequencies vanish. On a positive progression $a+\delta j$, $j\ge0$, the same assertion holds for the frequencies with $e^{i\delta w}\ne 1$; the remaining moments equal $e^{iaw}$.
+\end{lemma}
+\begin{proof}
+On the line, for a frequency $w\ne0$ the equal-weight law at $0,\pi/|w|$ has zero Fourier coefficient at $w$. Convolve the finitely many laws and translate the result to strictly positive times. On the index grid put $\theta=\delta w$. For a nonalias angle, its representative in $[-\pi,\pi)$ has nonzero absolute value $s$. The positive integer $k=\lceil\pi/(2s)\rceil$ has $\cos(k\theta)\le0$. At indices $0,k,2k$ use endpoint weights $u=1/[2(1-\cos(k\theta))]$ and central weight $1-2u$. The Fourier coefficient vanishes by the cosine addition identity, and all weights are nonnegative. Convolution of these index laws annihilates all nonalias frequencies simultaneously. A shift to $a+\delta j$ supplies the constant phase of the alias cases.
+\end{proof}
+For a finite nonnegative trigonometric polynomial $g$ and a finite family of trigonometric observables $f_j$, apply the lemma to all modes in $g$ and $gf_j$. This produces a finite base law $\nu$ with exactly the required constant-coefficient moments (or alias moments on a progression). If $\E_\nu g>0$, reweight by $g/\E_\nu g$. Then the exact final moments are $\E_\nu(g f_j)/\E_\nu g$. This is the construction used below; no attainment of an arbitrary compact phase-hull boundary is assumed. The half-period construction follows the quadrature used in Kuprel's path work \cite{Kuprel}, and our three finite-cancellation Lean modules are reused from the cycle classification \cite{Cycle}.
+
+\section{Elementary factors and their exact clocks}
+For a nontrivial complete graph $K_m$ of edge weight $a>0$, let $x=ma t$. The one-dimensional mixing coefficient satisfies
+\[
+ M=Y_m+\frac{m-2+2\cos x}{m}(I-Y_m).
+\]
+Thus UAM requires $\E\cos x=1-m/2$, which is possible precisely for $2\le m\le4$ (the one-vertex graph is trivial). For $m=2,3$ the target lies in the relative interior; for $m=4$ it forces $\cos x=-1$ almost surely, and precisely at those times the matrix is uniform. This individual result is also in \cite[Theorem 8]{BCM}.
+
+For $K_{u,v}$ put $n=u+v$, $x=\sqrt{uv}\,a t$ and $c=\cos x$. Its unitary is obtained by exponentiating the rank-two adjacency on normalized part indicators. Within the part of size $u$, amplitude entries are $\delta_{ij}+(c-1)/u$; within the other part the analogous expression holds; cross-part transition probabilities are $(1-c^2)/(uv)$. The uniform off-diagonal conditions are therefore
+\begin{equation}\label{eq:bip}
+ \E c^2=1-uv/n,\qquad
+ \E(1-c)^2=u^2/n\ (u\ge2),\qquad \E(1-c)^2=v^2/n\ (v\ge2).
+\end{equation}
+The diagonal conditions follow because rows sum to one. If both parts have size at least two, they must be equal and then $1-u/2\ge0$ gives $u=v=2$. In that case $c=0$ almost surely and these are exactly the IUM times. If $u=1,v\ge2$, the requirements become $\E c^2=1/(v+1)$ and $\E c=1-v/2$. Nonnegative variance excludes $v\ge4$. For $v=2$ the target $(0,1/3)$ for $(c,c^2)$ is strictly in the moment hull interior; for $v=3$ variance zero forces $c=-1/2$. Together with $K_{1,1}$, this is precisely the list $K_2,P_3,K_{1,3},C_4$. The four positive examples and an earlier exclusion for $u+v>7$ are in \cite[Proposition 9 and Section 3]{BCM}; the moment argument here also excludes the remaining sizes.
+
+For the rest of the article let $E=K_2$, $T=K_3$, $P=P_3$, $Q=K_4$ or $C_4$, $S=K_{1,3}$. Natural phase frequencies for edge weight $a$ are respectively $2a,3a,\sqrt2 a,4a,\sqrt3 a$. In $Q=C_4$ we have doubled the phase in \eqref{eq:bip} so it has identical forced-clock requirements to $K_4$. Write $x$ for the corresponding phase. The robust factors have target cosine moment vectors
+\begin{equation}\label{eq:moments}
+ E:(1,0),\qquad T:(1,-1/2),\qquad P:(1,0,-1/3)
+\end{equation}
+at successive orders $0,1,\ldots$. For $P$ the probability coefficients of $1,\cos x,\cos2x$ are linearly independent: the first has nonzero row sums, the second changes the difference of leaf return and leaf transfer, and the third changes center return. The analogous two coefficients of $E,T$ are independent. Thus their tensor-product target is equivalent to all product cosine moments factoring according to \eqref{eq:moments}. Nonnegative mean-one torus densities realizing these moments are $1$, $1-\cos x$, $1-\tfrac23\cos2x$ respectively (the second vanishes only at isolated points).
+For $Q$ the uniform factor is forced at $x=h\pi$ with $h$ odd positive, and for $S$ at $x=2\pi h/3$ with $h$ positive not divisible by three. All these times yield an exactly uniform factor matrix.
+
+\section{All positively weighted elementary pairs}
+\begin{theorem}\label{thm:pairs}
+For an ordered pair of elementary factors write $r=\omega_2/\omega_1>0$ for the ratio of their natural frequencies. If $r$ is rational, write $r=p/q$ in lowest terms unless specified otherwise. The following tables give all exact UAM cases, including arbitrary irrational weights; for a reversed order replace $r$ by $1/r$. All other complete or complete bipartite factors rule out UAM via their marginal.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Pair & Necessary and sufficient condition\\\midrule
+$E,E$ & all\\
+$E,T$ & $r\ne1$\\
+$T,T$ & all\\
+$P,E$ and $P,T$ & $r\notin\{1,2\}$\\
+$P,P$ & $r\notin\{1/2,1,2\}$\\
+$Q,E$ & irrational or $q\ge2$\\
+$Q,T$ & irrational or $q\ge3$\\
+$Q,P$ & irrational or $q\ge5$\\
+$Q,Q$ & rational with $p,q$ odd\\\bottomrule
+\end{tabular}\\[5pt]
+\begin{tabular}{lll}\toprule
+Pair & Irrational $r$ & Rational $r/3=p/q$ in lowest terms\\\midrule
+$S,E$ & yes & $q\ge2,\ q\ne3$\\
+$S,T$ & yes & $q\ge2$\\
+$S,P$ & yes & $q\ge4,\ q\ne6$\\
+$S,Q$ & no & $q$ even and $3\nmid q$\\
+$S,S$ & no & $3\mid q,\ 9\nmid q$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+For $E,T,P$ the product of the densities in Section~3 realizes the target on the independent two-torus. The observable degrees are $1,1,2$ and the density degrees are $0,1,2$. For irrational ratios, no nonzero joint integer character vanishes on the actual time line. For rational $r=p/q$ in lowest terms, any vanishing character $(i,j)$ must be a multiple of $(p,-q)$. Hence the constant coefficients in the density and its products with the observables are unchanged unless $1\le p\le L_A+R_A$, $1\le q\le L_B+R_B$, where $L$ and $R$ are observable and density degrees. Lemma~\ref{lem:sample} now gives actual finite laws for all such nonresonant cases.
+
+At a forbidden ratio, either two marginal cosine modes coincide despite different means, or the mixed first-harmonic moment would have to be both zero and $1/3$ (the latter is the $P$ squared-cosine moment). This rules out $E,T$ at $r=1$, $P,E$ and $P,T$ at $r=1,2$, and $P,P$ at $r=1,2,1/2$. Identical $E$ or $T$ factors can mix instantaneously at equal rates; $T,T$ also does so at ratios $2,1/2$. The remaining eleven positive cases in the bounded resonance rectangle are covered by Appendix~\ref{app:bernstein}. Their nonnegative densities give exact actual laws by Lemma~\ref{lem:sample}.
+
+For $Q$, the allowed times form the progression $t=\pi/\omega_Q+2\pi j/\omega_Q$. The other factor's density and all its observable products have no nonzero alias when $r$ is irrational or $q>L+R$. This proves all positive $Q$-robust cases. At $q=1$ the cosine is fixed at $\pm1$; at $q=2$ it is zero; at $q=3$ its double-angle cosine equals the first cosine up to a constant sign; and at $q=4$ the double-angle cosine is zero. These identities use the odd index of the clock and coprimality of $p,q$; they contradict exactly the relevant required moments at the excluded denominators.
+
+For $S$, put $r/3=p/q$ where rational. On the progression of claw indices $h=1+3j$, the nonzero harmonic $v$ aliases only if $q\mid 3v$. The density criterion therefore covers every allowed denominator except $q=2,3,6$ for $T$ and $q=4,9,12$ for $P$. Indeed only $1\le v\le1,2,4$ respectively need be checked, and $q\le 3v$ for any alias. Irrational ratios have no nonzero aliases. The forbidden denominators follow directly: $q=1$ gives cosine one, $q=3$ gives cosine $-1/2$, $q=2$ gives double-angle cosine one, and $q=6$ gives double-angle cosine $-1/2$. The required moments exclude precisely the tabulated cases.
+
+For the six allowed exceptional denominators, the following finite phase laws are exact. A residue $j\bmod q$ is admissible provided $3\nmid j$ whenever $3\mid q$. Modular inversion of $p\bmod q$ gives an index $h$ with $ph\equiv j\bmod q$; if $3\nmid q$ we can add a suitable multiple of $q$ to ensure $h>0$ and $3\nmid h$. If $3\mid q$, admissibility already forces $3\nmid h$, and a positive representative exists. Thus every listed phase represents actual positive time $2\pi h/(3\omega_S)$.
+\[
+\begin{array}{ccll}
+\toprule
+\text{factor}&q&\text{residues}&\text{weights}\\\midrule
+T&2&0,1&1/4,3/4\\
+T&3&1&1\\
+T&6&2&1\\
+P&4&0,1,2&1/6,2/3,1/6\\
+P&12&1,2,4,5&1/12,5/12,5/12,1/12\\
+P&9&1,4,7& (17-4c_j-16c_j^2)/27\\
+\bottomrule
+\end{array}
+\]
+Here $c_j=\cos(2\pi j/9)$ in the final row. The first five rows are verified by elementary cosine values. For the last row, the three equally spaced cosine phases satisfy $\sum c_j=0$, $\sum c_j^2=3/2$ and $4c_j^3=3c_j-1/2$. Thus $\sum c_j^3=-3/8$, $\sum c_j^4=9/8$. Substituting proves total weight one, weighted mean zero and weighted second moment $1/3$. For positivity, if $c_j\le0$ use $|c_j|\le1$; if $c_j>0$, the cubic identity implies $c_j\le7/8$ (the cubic $4c^3-3c$ is positive for $c>7/8$). These bounds give positive numerator in both cases.
+
+Finally, for two forced-clock factors let their denominators be $d_1,d_2\in\{2,3\}$ so that the phase is $2\pi n/d_i$ with $d_i\nmid n$. A common actual time requires
+\[
+ \frac{\omega_2 d_2}{\omega_1 d_1}=\frac{P}{Q}
+\]
+in reduced positive integers, with $d_2\nmid P$ and $d_1\nmid Q$. Necessity follows because any admissible indices representing the ratio are common positive multiples of $P,Q$; the reduced indices themselves suffice. This gives the three boundary rows, including the impossibility at irrational ratios.
+\end{proof}
+
+\section{All unweighted elementary products}
+\begin{theorem}\label{thm:unweighted}
+An ordinary unweighted Cartesian product of arbitrarily many nontrivial complete and complete bipartite graphs admits UAM precisely when every factor is in the list $E,T,P,Q,S$, and, writing their multiplicities as $e,t,p,q,s$ (both $K_4$ and $C_4$ counted as $Q$),
+\[
+ p\le 1,\qquad
+ \#\{\,q\ge1\text{ or }e\ge2,\quad t\ge2,\quad s\ge1
+       \text{ that hold}\,\}\le1 .
+\]
+In the last expression the three comma-separated propositions are counted individually. All affirmative cases have a finite law on at most twelve actual times. In negative cases no Borel law exists.
+\end{theorem}
+\begin{proof}
+The marginal test forces the individual list. Two identical $P$ factors are impossible: by \eqref{eq:moments} a mixed product of their cosines must have mean zero, but it is a squared cosine with mean $1/3$. Two identical $E$ factors force a squared cosine of mean zero; thus the two are uniform at each almost-sure time. Two identical $T$ factors force the cosine variance to vanish, since its mean is $-1/2$ and its mixed squared moment must equal $1/4$. Hence the three propositions in the theorem impose, respectively, the clocks
+\[
+ t_{\rm obs}=\pi h/4\ (h\text{ odd}),\qquad
+ t_{\rm obs}=2\pi h/9\ (3\nmid h),\qquad
+ t_{\rm obs}=2\pi h/(3\sqrt3)\ (3\nmid h)
+\]
+with positive integral $h$. The first and second cannot coincide by parity ($9$ times an odd integer cannot equal $8$ times an integer), and the third is incompatible with either by irrationality of $\sqrt3$. This proves necessity.
+
+For sufficiency, use the same nonnegative polynomial $g(t)=(1-\cos3t)(1-\tfrac23\cos(2\sqrt2t))$ for the active triple $E,T,P$. The finite Fourier coefficients on the line, or on the three compatible grid progressions, yield exactly the joint moments of the triple. More explicitly, in the absence of a forced clock the integer-frequency modes and the $\sqrt2$ modes have no cross-relations. Orthogonality yields the target moments; Lemma~\ref{lem:sample} realizes them at finitely many actual times.
+
+If the first clock alone is present, every $Q$ and $E$ factor is instantaneously uniform there. At most one $T$ remains; its cosines on the odd clock are $\pm1/\sqrt2$, giving a mean of $-1/2$ by a suitable law over residues modulo eight. On each residue progression the remaining $P$ phase, if present, is dense, since its phase increment per period is $2\pi\sqrt2$. Choose an exact conditional $P$ law. Combining with the residue law proves UAM. If $T$ or $P$ is absent use an arbitrary admissible phase for the absent factor.
+
+If the second clock alone is present, all $T$ factors are uniform there. At most one $E$ remains; its cosine phases $4\pi h/9$ with $3\nmid h$ bracket zero. Choose a law over residues modulo nine with mean zero. The $P$ phase on each residue progression is dense, since its increment is $2\pi\sqrt2$; choose conditional $P$ laws.
+
+If the third clock alone is present, all $S$ factors are uniform on the progression $h=1+3j$. On that progression the pair $(t_{\rm obs},\sqrt2 t_{\rm obs})$ is dense modulo $2\pi$ in the two-torus, since $1,1/\sqrt3,\sqrt2/\sqrt3$ are rationally independent. There are no nonzero aliases in the finite Fourier list, so the same product-density construction and Lemma~\ref{lem:sample} apply to the remaining $E,T,P$ factors (at most one each). This proves all affirmative cases. In every construction the forced factors have constant uniform matrices and the active tensor moment space has dimension at most $2\cdot2\cdot3=12$ including normalization. Carath\'eodory yields at most twelve actual times.
+\end{proof}
+
+\section{Scope and verification}
+The classification reduces infinitely many positive weights and unweighted product orders to exact finite moment conditions. For example, $K_2^{\square2}\square K_3^{\square2}$ has UAM for every two-factor subproduct by Theorem~\ref{thm:pairs}, but the entire product has no UAM because both the first and second forced clocks are active in Theorem~\ref{thm:unweighted}. In particular the forced clocks show why individually feasible factors may be jointly infeasible. Neither graph-size enumeration nor a conditional transcendence conjecture is needed. The broader exact classification for arbitrary graphs and for arbitrary independently weighted multi-factor products remains open.
+
+\appendix
+\section{Rational positive polynomial certificates}\label{app:bernstein}
+For the eleven remaining robust pair resonances, put $x=q\phi$, $y=p\phi$. The rational coefficients $C_j$ and sparse nonnegative $W_j$ are stored in the supplementary certificate files. They satisfy
+\[
+ \sum_{j=0}^N C_j T_j(z)=
+ \sum_{j=0}^N W_j(1+z)^j(1-z)^{N-j},
+ \qquad z=\cos(h\phi),
+\]
+where $T_j$ are Chebyshev polynomials and $h$ is the indicated harmonic stride.
+The right-hand side is nonnegative on $[-1,1]$. Its Fourier constant coefficient is one, and the constant coefficient of its product with $\cos(iq\phi)\cos(jp\phi)$ is $m_A(i)m_B(j)$ for every relevant pair of modes. These rational identities are checked by the Lean kernel and separately by a Python rational Laurent-polynomial implementation. The following table records the certificate indices.
+\[
+\begin{array}{cccc}
+\toprule
+\text{pair}&p/q&h&N\\\midrule
+P,P&3/1&2&10\\
+P,P&3/2&2&13\\
+P,P&4/1&2&14\\
+P,P&4/3&2&12\\
+P,E&3/1&2&4\\
+P,E&4/1&2&6\\
+P,T&3/1&1&19\\
+P,T&4/1&2&13\\
+P,T&1/2&1&41\\
+P,T&3/2&1&17\\
+E,T&1/2&1&11\\\bottomrule
+\end{array}
+\]
+The search for these sparse coefficients used linear programming; the proof uses solely exact rational checks and nonnegative polynomials, not numerical feasibility. The six claw exceptional laws are covered by the proof of Theorem~\ref{thm:pairs} without this search.
+
+\section*{Formalization and AI assistance}
+The main finite-law results correspond to the following two Lean statements:\par\noindent\nolinkurl{elementary_cartesian_iff}\par\noindent\nolinkurl{weighted_elementary_pair_iff}\par Individual size obstructions and marginalization are proved separately. The frozen Lean~4.36.0 source contains 49 modules and 5,880 lines, including three reused modules (394 lines). A fresh local build and official checker replay passed all 49 modules, with 154 explicit standard-only axiom reports. A separate fresh GitHub Actions run (52321547335) also passed all 49 modules and the 154-report audit. Analytic extensions in the text, including the exclusion of arbitrary Borel laws and the twelve-time compression bound, are distinguished from the finite-law formal statements; this draft does not claim all prose is formalized. External journal review and exhaustive priority confirmation are not claimed. OpenAI ChatGPT (including the Dot assistant) and Codex were used substantially in mathematical exploration, derivation, literature review, formalization, exact computations, verification and manuscript preparation. Prior authors' results are attributed to their sources.
+\begin{thebibliography}{99}
+\bibitem{BCM} P. Baptista, G. Coutinho and V. Marques, Unexpected averages of mixing matrices, \emph{Quantum Information Processing} 23 (2024), 272. \href{https://doi.org/10.1007/s11128-024-04480-0}{doi:10.1007/s11128-024-04480-0}.
+\bibitem{CG} G. Coutinho and K. Guo, Selected open problems in continuous-time quantum walks, \emph{Special Matrices} 12 (2024), 20240025. \href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
+\bibitem{KangPath} M. Kang, Arithmetic of Bohr frequencies governs uniform mixing in randomly timed quantum spin chains, preprint (2026), \href{https://arxiv.org/abs/2609.14463}{arXiv:2609.14463}, Theorem S26.
+\bibitem{Cycle} Quantum4242, Uniform average mixing of continuous-time quantum walks on all cycle graphs, anonymous manuscript and Lean development (2026), \href{https://github.com/Quantum4242/cycle-uniform-mixing/tree/b67a943691a2526a4a4fc7a35a07e3ef25ad9aa5}{frozen source}.
+\bibitem{Kuprel} B. Kuprel, Uniform average mixing on paths and parity collisions, AI-assisted manuscript and Lean development (2026), \href{https://github.com/Kuprel/oqm-a60-general/tree/df9d5d993db363c83a0f813be2e1c654da42c686}{frozen source}.
+\bibitem{Kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, preprint (2026), \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017}.
+\bibitem{Viren} S. Viren, Uniform average mixing on paths: computer-assisted certificates and classification up to 63 vertices, preprint (2026), \href{https://arxiv.org/abs/2612.12347v2}{arXiv:2612.12347}.
+\bibitem{Best} A. F. Best, M. Kliegl, S. Mead-Gluchacki and C. Tamon, Mixing of quantum walks on generalized hypercubes, \emph{International Journal of Quantum Information} 6 (2008), 1135--1148. \href{https://arxiv.org/abs/0808.2382}{arXiv:0808.2382}.
+\bibitem{Godsil} C. Godsil, N. Mullin and A. Roy, Uniform mixing and association schemes, \emph{Electronic Journal of Combinatorics} 24 (2017), P3.22. \href{https://doi.org/10.37236/4745}{doi:10.37236/4745}.
+\bibitem{Carlson} W. Carlson et al., Universal mixing of quantum walk on graphs, \href{https://julianrosen.net/pdf/Carlson_et_al._2007_Universal_Mixing_of_Quantum_Walk_on_Graphs.pdf}{author-hosted paper}.
+\end{thebibliography}
+\end{document}
+
+

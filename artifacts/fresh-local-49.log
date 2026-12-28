@@ -1,0 +1,776 @@
+BUILD MomentCore
+MomentCore.lean:120:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MomentCore.lean:120:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MomentCore.lean:145:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MomentCore.lean:145:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProductResonance.Law.variance_zero_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.Law.second_ge_mean_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_edge_forces_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_triangle_forces_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_path_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.forced_complete_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_forces_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK MomentCore
+replaying MomentCore
+BUILD MatrixCore
+MatrixCore.lean:21:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.productRowNormalized`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ProductResonance.productUniform_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.productUniform_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.productUniform_affine_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK MatrixCore
+replaying MatrixCore
+BUILD ClockCore
+'ProductResonance.negative_half_integer_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.negative_one_integer_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.clockAB_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.clockAC_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.clockBC_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.active_clock_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ClockCore
+replaying ClockCore
+BUILD ElementaryCore
+ElementaryCore.lean:14:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.completeReadout_row`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ElementaryCore.lean:36:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ElementaryCore.lean:42:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ElementaryCore.lean:46:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ElementaryCore.lean:65:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.pathReadout_row`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ElementaryCore.lean:167:15: warning: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+'ProductResonance.completeReadout_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.complete_graph_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.pathReadout_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ElementaryCore
+replaying ElementaryCore
+BUILD ReadoutBridge
+ReadoutBridge.lean:19:69: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+ReadoutBridge.lean:20:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ReadoutBridge.lean:8:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.complete_cos_affine`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ReadoutBridge.lean:34:41: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+ReadoutBridge.lean:25:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.path_cos_affine`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ReadoutBridge.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'ProductResonance.complete_cos_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.path_cos_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_complete_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_path_no_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_edge_matrix_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_triangle_matrix_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ReadoutBridge
+replaying ReadoutBridge
+BUILD CountCore
+'ProductResonance.count_criterion_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK CountCore
+replaying CountCore
+BUILD PhysicalProduct
+'ProductResonance.exp_kronecker_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.physicalEvolution_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.physicalProbability_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PhysicalProduct
+replaying PhysicalProduct
+BUILD ProjectorCore
+ProjectorCore.lean:31:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.continuous_resolutionHom`:
+  [DecidableEq k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ProductResonance.exp_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ProjectorCore
+replaying ProjectorCore
+BUILD TripotentCore
+TripotentCore.lean:21:68: warning: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [tripotentProjectors, sub_mul, mul_sub, add_mul, mul_add, mul_smul_comm, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TripotentCore.lean:22:8: warning: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [tripotentProjectors, sub_mul, mul_sub, add_mul, mul_add, smul_mul_assoc, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProductResonance.exp_tripotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK TripotentCore
+replaying TripotentCore
+BUILD ElementaryPhysical
+'ProductResonance.complete_evolution_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.complete_probability_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ElementaryPhysical
+replaying ElementaryPhysical
+BUILD BipartitePhysical
+BipartitePhysical.lean:29:80: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BipartitePhysical.lean:29:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+BipartitePhysical.lean:70:15: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BipartitePhysical.lean:70:19: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BipartitePhysical.lean:70:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BipartitePhysical.lean:104:4: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BipartitePhysical.lean:104:72: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BipartitePhysical.lean:104:76: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BipartitePhysical.lean:104:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ProductResonance.bipartite_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_normalized_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_evolution_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_probability_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK BipartitePhysical
+replaying BipartitePhysical
+BUILD PhysicalSize
+PhysicalSize.lean:49:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+PhysicalSize.lean:57:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'ProductResonance.physical_complete_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.physical_bipartite_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PhysicalSize
+replaying PhysicalSize
+BUILD MultiProductCore
+MultiProductCore.lean:17:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.piRowNormalized`:
+  [Fintype ι]
+  [∀ (j : α), Nonempty (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [∀ (j : α), Nonempty (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+MultiProductCore.lean:36:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.pi_split_readout`:
+  [Fintype ι]
+  [DecidableEq α]
+  [(j : α) → Fintype (β j)]
+  [∀ (j : α), Nonempty (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq α] [(j : α) → Fintype (β j)] [∀ (j : α), Nonempty (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ProductResonance.piUniform_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK MultiProductCore
+replaying MultiProductCore
+BUILD FactorMarginals
+FactorMarginals.lean:9:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.pi_readout_splitAt`:
+  [Fintype ι]
+  [(j : α) → Fintype (β j)]
+  [∀ (j : α), Nonempty (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [(j : α) → Fintype (β j)] [∀ (j : α), Nonempty (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ProductResonance.piUniform_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.piUniform_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK FactorMarginals
+replaying FactorMarginals
+BUILD BipartiteMoments
+BipartiteMoments.lean:9:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.bipartiteReadout_row`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+BipartiteMoments.lean:49:39: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+BipartiteMoments.lean:49:64: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+BipartiteMoments.lean:49:75: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+BipartiteMoments.lean:36:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.bipartite_cos_affine_right`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+BipartiteMoments.lean:49:64: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    bipartiteReadout, if_neg hxy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProductResonance.bipartiteReadout_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.bipartite_cos_affine_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_matrix_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.square_matrix_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.repeated_bipartite_path_no_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK BipartiteMoments
+replaying BipartiteMoments
+BUILD ElementaryProduct
+ElementaryProduct.lean:61:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.factor_physical`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ProductResonance.factor_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.elementary_product_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.elementary_physical_tensor_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ElementaryProduct
+replaying ElementaryProduct
+BUILD TensorEvolution
+TensorEvolution.lean:15:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.piTensor_mul`:
+  [(j : α) → DecidableEq (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(j : α) → DecidableEq (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TensorEvolution.lean:24:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.piTensor_one`:
+  [DecidableEq α]
+  [(j : α) → Fintype (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] [(j : α) → Fintype (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TensorEvolution.lean:28:19: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [piTensor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TensorEvolution.lean:39:23: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TensorEvolution.lean:41:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.liftFamily_same`:
+  [Fintype α]
+  [(j : α) → Fintype (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [(j : α) → Fintype (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+TensorEvolution.lean:44:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.liftFamily_ne`:
+  [Fintype α]
+  [(j : α) → Fintype (β j)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [(j : α) → Fintype (β j)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ProductResonance.piTensor_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.piLift_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.exp_piSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.physicalProbability_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK TensorEvolution
+replaying TensorEvolution
+BUILD PhysicalCount
+'ProductResonance.elementary_cartesian_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK PhysicalCount
+replaying PhysicalCount
+BUILD CyclePilotAbstract
+'CyclePilotAbstract.finiteAnnihilator' depends on axioms: [propext, Quot.sound]
+CHECK CyclePilotAbstract
+replaying CyclePilotAbstract
+BUILD CyclePilotReal
+'CyclePilotReal.finiteReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotReal.cosinePolyReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotReal.cosineAnnihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotReal.realReweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK CyclePilotReal
+replaying CyclePilotReal
+BUILD CyclePilotGrid
+'CyclePilotGrid.exists_nonpos_cos_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotGrid.grid_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotGrid.finiteGridReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK CyclePilotGrid
+replaying CyclePilotGrid
+BUILD SamplingClock
+SamplingClock.lean:68:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SamplingClock.lean:71:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+SamplingClock.lean:46:37: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SamplingClock.lean:46:50: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ProductResonance.free_clock_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.modular_clock_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK SamplingClock
+replaying SamplingClock
+BUILD FourierLaw
+FourierLaw.lean:132:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'ProductResonance.Law.reweight_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.fourierEval_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.fourier_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.free_fourier_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.modular_fourier_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.finite_fourier_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK FourierLaw
+replaying FourierLaw
+BUILD LatticeFourier
+LatticeFourier.lean:24:28: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [latticeReal, latticeProduct, fourierProduct, List.map_flatMap, List.flatMap_map, latticePair,
+    fourierPair]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProductResonance.latticeReal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.freq12_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.lattice_ct_freq12' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK LatticeFourier
+replaying LatticeFourier
+BUILD FreeElementaryLaw
+'ProductResonance.density12_ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.density12_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.free_elementary_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK FreeElementaryLaw
+replaying FreeElementaryLaw
+BUILD ElementaryMomentReadout
+ElementaryMomentReadout.lean:69:2: warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'ProductResonance.avg_three_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.elementary_moments_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.free_elementary_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.free_elementary_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ElementaryMomentReadout
+replaying ElementaryMomentReadout
+BUILD ModularElementaryLaw
+ModularElementaryLaw.lean:75:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ModularElementaryLaw.lean:78:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ModularElementaryLaw.lean:88:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ModularElementaryLaw.lean:91:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'ProductResonance.rational_grid_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.gridA_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.gridB_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ModularElementaryLaw
+replaying ModularElementaryLaw
+BUILD ClawClockLaw
+'ProductResonance.freq12_sqrt3_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.gridC_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ClawClockLaw
+replaying ClawClockLaw
+BUILD CompatibleClocks
+'ProductResonance.gridA_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.gridB_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.gridC_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.compatible_clock_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK CompatibleClocks
+replaying CompatibleClocks
+BUILD NormalizedProduct
+NormalizedProduct.lean:22:18: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+NormalizedProduct.lean:15:0: warning: automatically included section variable(s) unused in theorem `ProductResonance.scaled_select_sum`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+NormalizedProduct.lean:96:12: warning: This simp argument is unused:
+  pickFirst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProductResonance.optional_triple_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.collapse_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.normalized_pi_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK NormalizedProduct
+replaying NormalizedProduct
+BUILD FinalClassification
+FinalClassification.lean:22:2: warning: Unused tactic linter: `all_goals` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'ProductResonance.elementary_count_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.elementary_cartesian_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK FinalClassification
+replaying FinalClassification
+BUILD WeightedSemantics
+WeightedSemantics.lean:77:38: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WeightedSemantics.lean:77:42: warning: Unused tactic linter: `positivity` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WeightedSemantics.lean:77:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+WeightedSemantics.lean:110:56: warning: This simp argument is unused:
+  show Real.sqrt 4 = 2 by norm_num
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bipartiteRadius, naturalFrequency, phaseReadout]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WeightedSemantics.lean:94:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WeightedSemantics.lean:98:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WeightedSemantics.lean:107:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WeightedSemantics.lean:111:12: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WeightedSemantics.lean:94:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WeightedSemantics.lean:98:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WeightedSemantics.lean:107:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WeightedSemantics.lean:111:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProductResonance.phase_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.weighted_pair_physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK WeightedSemantics
+replaying WeightedSemantics
+BUILD BoundaryPairs
+BoundaryPairs.lean:116:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+BoundaryPairs.lean:137:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+BoundaryPairs.lean:167:38: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BoundaryPairs.lean:167:42: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BoundaryPairs.lean:178:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BoundaryPairs.lean:178:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BoundaryPairs.lean:167:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+BoundaryPairs.lean:178:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ProductResonance.boundary_pair_clock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.boundary_ratio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.boundary_reduced_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK BoundaryPairs
+replaying BoundaryPairs
+BUILD RobustPairMoments
+RobustPairMoments.lean:55:68: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustPairMoments.lean:55:72: warning: Unused tactic linter: `simp [hxy]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustPairMoments.lean:55:83: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustPairMoments.lean:55:87: warning: Unused tactic linter: `norm_num` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustPairMoments.lean:55:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RobustPairMoments.lean:55:87: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ProductResonance.robust_pair_moment_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.robust_moment_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustPairMoments
+replaying RobustPairMoments
+BUILD RobustPairFourier
+RobustPairFourier.lean:159:12: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [m, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProductResonance.robust_pair_no_short_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.robust_pair_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustPairFourier
+replaying RobustPairFourier
+BUILD RobustMomentNecessity
+RobustMomentNecessity.lean:35:30: warning: This simp argument is unused:
+  Fin.val_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [robustMoment, Nat.reduceEqDiff, ite_false, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RobustMomentNecessity.lean:18:52: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustMomentNecessity.lean:24:52: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustMomentNecessity.lean:18:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RobustMomentNecessity.lean:24:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RobustMomentNecessity.lean:76:71: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustMomentNecessity.lean:76:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProductResonance.robust_pair_joint_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.weighted_robust_iff_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustMomentNecessity
+replaying RobustMomentNecessity
+BUILD RobustRational
+RobustRational.lean:30:26: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ProductResonance.reduced_relation_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.robust_pair_large_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustRational
+replaying RobustRational
+BUILD RobustObstructions
+RobustObstructions.lean:44:90: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RobustObstructions.lean:44:90: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProductResonance.robust_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.path_edge_same_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.path_path_same_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustObstructions
+replaying RobustObstructions
+BUILD RationalDensity
+RationalDensity.lean:76:24: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chebPair, Prod.snd, Nat.cast_succ] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RationalDensity.lean:76:33: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [chebPair, Prod.fst, Nat.cast_succ] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProductResonance.chebSeries_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.rational_density_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RationalDensity
+replaying RationalDensity
+BUILD RationalPairCertificate
+RationalPairCertificate.lean:108:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RationalPairCertificate.lean:108:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RationalPairCertificate.lean:108:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ProductResonance.certified_rational_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.robust_pair_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RationalPairCertificate
+replaying RationalPairCertificate
+BUILD RobustExceptions
+'ProductResonance.cert_pp_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pp_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pp_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pp_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pe_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pe_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pt_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pt_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pt_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_pt_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.cert_et_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustExceptions
+replaying RobustExceptions
+BUILD RobustPairClassification
+'ProductResonance.robustAllowed_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.robust_pair_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.robust_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK RobustPairClassification
+replaying RobustPairClassification
+BUILD BoundaryRobust
+'ProductResonance.boundary_robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.boundary_robust_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.boundary_robust_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.boundary_robust_large_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK BoundaryRobust
+replaying BoundaryRobust
+BUILD BoundaryRational
+'ProductResonance.orderTwo_rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK BoundaryRational
+replaying BoundaryRational
+BUILD ClawRational
+'ProductResonance.claw_rational_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_rational_no_short_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_rational_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_rational_coprime_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_rational_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ClawRational
+replaying ClawRational
+BUILD ClawPhaseLift
+'ProductResonance.claw_phase_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ClawPhaseLift
+replaying ClawPhaseLift
+BUILD ClawExceptions
+'ProductResonance.claw_triangle_q2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_triangle_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_triangle_q6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_path_q4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.claw_path_q12' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ClawExceptions
+replaying ClawExceptions
+BUILD ClawNine
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ClawNine.lean:25:46: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ClawNine.lean:25:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProductResonance.claw_path_q9' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK ClawNine
+replaying ClawNine
+BUILD WeightedFinal
+'ProductResonance.claw_rational_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.mixed_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.boundary_pair_iff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductResonance.weighted_elementary_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK WeightedFinal
+replaying WeightedFinal

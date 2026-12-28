@@ -1,0 +1,2 @@
+PASS 361548 oriented reduced-ratio table comparisons; symmetry included.
+Counterexample: E^2 x T^2; all pairs feasible, count criterion A and B both active, full product impossible.

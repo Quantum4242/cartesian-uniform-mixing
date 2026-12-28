@@ -1,0 +1,167 @@
+\IfFileExists{ctexart.cls}{\documentclass[UTF8,11pt,a4paper]{ctexart}}{
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks,pdfauthor={},pdftitle={完全图与完全二部图笛卡尔积上的均匀平均混合}]{hyperref}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newcommand{\E}{\mathbb E}
+\title{完全图与完全二部图笛卡尔积上的均匀平均混合}
+\author{}
+\date{2026年12月28日·投稿候选稿}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\maketitle
+\begin{abstract}
+研究连续时间量子行走在非平凡完全图与完全二部图笛卡尔积上的均匀平均混合。各因子共享同一个随机观测时刻，故边缘混合并不保证联合混合。对于任意数量的无权因子，存在性由三个不相容的强制时钟及计数条件决定；对于两个具有任意正方向权重的因子，存在性由频率比及整除关系给出充要判据。证明结合张量矩条件、有限 Fourier 消零、非负多项式有理证书及模相位提升。两个基本分类定理及有限实际采样构造已在 Lean 4 中认证。所有肯定情形均具有有限个严格正的实际观测时刻。
+\end{abstract}
+
+\section{问题与研究范围}
+给定实对称哈密顿量 $H$，定义 $U_H(t)=e^{itH}$，$M_H(t)=U_H(t)\circ\overline{U_H(t)}$，$Y_n=J_n/n$，其中 $J_n$ 为全一矩阵，$\circ$ 为逐元素乘积。均匀平均混合（UAM）要求存在 $t>0$ 上的概率律，使 $\E M_H(t)=Y_n$，并且同一概率律适用于所有初始顶点。瞬时均匀混合仅允许单个时刻；传统长时平均则取越来越长的时间区间。本研究的存在性构造均为有限概率律，不可能性论证适用于整个实数轴上的任意 Borel 概率律，因为必要矩恒等式对所有实数时刻成立，强制时钟也不包含零时刻。
+
+Baptista、Coutinho 与 Marques \cite{BCM} 引入一般采样分布：定理8完成完全图分类，命题9给出完全二部图的规模排除，推论10解决 $P_3$，第5节研究笛卡尔积的迹与协方差关系并排除 $K_5\square K_5$。这些是本文的直接前序成果。Coutinho 与 Guo \cite{CG} 的开放问题4.6提出发展任意随机时间下的谱图理论。Kang \cite{KangPath} 的定理 S26 已证明笛卡尔积的边缘与协方差条件，并证明任意图的笛卡尔平方具有 UAM 当且仅当该图具有瞬时均匀混合。本文重复因子的排除是这一结果的特例；新增内容为不同强制时钟的相容性和任意正权重双因子分类。Kang \cite{Kang} 的强正则图矩方法、Viren \cite{Viren} 的路径图证书以及瞬时均匀混合研究\cite{Best,Godsil}提供互补的研究背景。改变各边权以实现指定顶点分布的普适混合\cite{Carlson}属于不同问题。
+
+对于笛卡尔和 $H(a)=\sum_{i=1}^d a_iH_i^{(i)}$，$a_i>0$，各提升后的哈密顿量彼此交换，因此
+\begin{equation}\label{eq:product}
+M_{H(a)}(t)=\bigotimes_{i=1}^d M_{H_i}(a_i t).
+\end{equation}
+对其他因子的输出求和并对输入取平均，可恢复任一因子的混合矩阵。乘积 UAM 必须满足边缘 UAM，却还需要联合矩条件。本文完成任意无权完全图、完全二部图乘积及其任意正方向权重双因子的完整分类，不声称已解决任意图族或多个独立加权因子的分类。
+
+\section{有限 Fourier 采样}
+\begin{lemma}\label{lem:sample}
+有限个非零实频率均可在同一有限正时间律下消去 Fourier 矩。在正等差时间网格 $a+\delta j$，$j\ge0$，所有 $e^{i\delta w}\ne1$ 的指定频率也可消零；其余频率的矩为 $e^{iaw}$。
+\end{lemma}
+\begin{proof}
+对于非零 $w$，在 $0,\pi/|w|$ 上的等权律消去对应 Fourier 系数。有限卷积并平移至正时刻即可。网格上令 $\theta=\delta w$，若无混叠，将其约化至 $[-\pi,\pi)$，绝对值记为 $s>0$。令 $k=\lceil\pi/(2s)\rceil$，则 $\cos(k\theta)\le0$。在索引 $0,k,2k$ 上分别赋权 $u,1-2u,u$，其中 $u=1/[2(1-\cos(k\theta))]$。余弦加法公式表明 Fourier 系数为零，且各权重非负。卷积各非负整数索引律，再施加网格平移，得到所需矩。
+\end{proof}
+对非负三角多项式 $g$ 与有限个观测量 $f_j$，消去 $g$ 及 $gf_j$ 的相关频率。所得有限基准律 $\nu$ 若满足 $\E_\nu g>0$，以 $g/\E_\nu g$ 重加权，则精确得到矩 $\E_\nu(gf_j)/\E_\nu g$。这一构造直接使用实际时刻，不需要假设相位闭包的任意边界目标皆可达。半周期构造借鉴 Kuprel 的路径图研究 \cite{Kuprel}，三个有限消零 Lean 模块直接复用自环图分类 \cite{Cycle}。
+
+\section{基本因子}
+对于边权 $a$ 的非平凡完全图 $K_m$，令 $x=mat$，有
+\[
+M=Y_m+\frac{m-2+2\cos x}{m}(I-Y_m).
+\]
+于是 $\E\cos x=1-m/2$，仅 $2\le m\le4$ 可行；$K_4$ 强制 $\cos x=-1$ 几乎处处成立。对于 $K_{u,v}$，令 $n=u+v$、$x=\sqrt{uv}at$、$c=\cos x$。同一部中的振幅为 $\delta_{ij}+(c-1)/u$（另一部类似），跨部转移概率为 $(1-c^2)/(uv)$，故必要且充分的非对角矩条件为
+\[
+\E c^2=1-uv/n,\quad
+\E(1-c)^2=u^2/n\quad(u\ge2),\quad
+\E(1-c)^2=v^2/n\quad(v\ge2).
+\]
+对角条件由行和为一推出。若两部至少有两个顶点，则 $u=v$ 且 $1-u/2\ge0$，只剩 $C_4=K_{2,2}$，此时 $c=0$。若 $u=1,v\ge2$，有 $\E c^2=1/(v+1)$、$\E c=1-v/2$；非负方差排除 $v\ge4$。$P_3$ 的目标为 $(0,1/3)$，$K_{1,3}$ 强制 $c=-1/2$。完全二部图恰有 $K_2,P_3,C_4,K_{1,3}$ 可行。
+
+记五类基本记号为
+\[E=K_2,\quad T=K_3,\quad P=P_3,\quad Q\in\{K_4,C_4\},\quad S=K_{1,3}.\]
+其自然频率分别为 $2a,3a,\sqrt2 a,4a,\sqrt3 a$，其中 $C_4$ 相位倍增以共用 $K_4$ 时钟。$E,T,P$ 的有限余弦矩从零阶开始分别为
+\[(1,0),\qquad(1,-1/2),\qquad(1,0,-1/3).\]
+它们的观测矩阵系数线性独立，故联合目标等价于各相关联合余弦矩均为边缘目标矩的乘积。可用非负均值一相位密度 $1,1-\cos x,1-\tfrac23\cos2x$。$Q$ 强制相位为正奇数倍 $\pi$，$S$ 强制相位为 $2\pi h/3$，$h>0,3\nmid h$。
+
+\section{正方向权重的双因子分类}
+\begin{theorem}\label{thm:pairs}
+设 $r=\omega_2/\omega_1>0$ 为有序因子对的自然频率比。有理时写作既约 $p/q$，另有说明者除外。下表为 UAM 的全部情形。反向时用 $1/r$，其他完全图、完全二部图因子由边缘条件排除。
+\[
+\begin{array}{ll}\toprule
+\text{因子对}&\text{充要条件}\\\midrule
+E,E&\text{任意正权重}\\
+E,T&r\ne1\\
+T,T&\text{任意正权重}\\
+P,E\text{ 或 }P,T&r\notin\{1,2\}\\
+P,P&r\notin\{1/2,1,2\}\\
+Q,E&\text{无理比或 }q\ge2\\
+Q,T&\text{无理比或 }q\ge3\\
+Q,P&\text{无理比或 }q\ge5\\
+Q,Q&\text{有理比且 }p,q\text{ 均为奇数}\\\bottomrule
+\end{array}
+\]
+\[
+\begin{array}{lll}\toprule
+\text{因子对}&r\text{ 无理}&r/3=p/q\text{ 既约}\\\midrule
+S,E&\text{可行}&q\ge2,\ q\ne3\\
+S,T&\text{可行}&q\ge2\\
+S,P&\text{可行}&q\ge4,\ q\ne6\\
+S,Q&\text{不可行}&q\text{ 为偶数且 }3\nmid q\\
+S,S&\text{不可行}&3\mid q,\ 9\nmid q\\\bottomrule
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+对 $E,T,P$，观测量 Fourier 次数为 $L=1,1,2$，非负密度次数为 $R=0,1,2$。独立相位乘积密度实现目标。无理比不存在非零消失频率，有理比的零频关系必为 $(p,-q)$ 的整数倍，因此仅需处理 $1\le p\le L_A+R_A$、$1\le q\le L_B+R_B$ 的有限矩形，其他全部适用引理\ref{lem:sample}。禁用比值由边缘模式重合但目标矩不一致，或同一 $P$ 一阶混合矩同时要求零与 $1/3$ 的矛盾推出。相同的 $E,E$、$T,T$ 可在同频时瞬时均匀，$T,T$ 在比值 $2,1/2$ 也如此。其余十一个正例由附录\ref{app:bernstein}的有理非负密度证书给出。
+
+$Q$ 的实际时刻为 $\pi/\omega_Q+2\pi j/\omega_Q$，无理比或 $q>L+R$ 时无非零混叠频率。小分母 $q=1$ 强制余弦固定为 $\pm1$；$q=2$ 强制余弦为零；$q=3$ 的二倍角余弦等于一阶余弦乘固定符号；$q=4$ 的二倍角余弦为零。这些恒等式由奇数索引和互素分子推出，恰好排除表中不满足目标矩的分母。
+
+爪图时钟取 $h=1+3j$。设 $r/3=p/q$，非零谐波 $v$ 仅当 $q\mid3v$ 时混叠。无理比不存在混叠。密度的有限谐波范围归约出 $T$ 的 $2,3,6$ 与 $P$ 的 $4,9,12$ 六个允许例外，其他允许分母直接满足消零条件。禁止分母由恒等式排除：$q=1$ 时余弦为一，$q=3$ 时余弦为 $-1/2$，$q=2$ 时二倍角余弦为一，$q=6$ 时二倍角余弦为 $-1/2$。六种允许例外的相位律如下。
+\[
+\begin{array}{ccll}\toprule
+\text{因子}&q&\text{剩余类}&\text{权重}\\\midrule
+T&2&0,1&1/4,3/4\\
+T&3&1&1\\
+T&6&2&1\\
+P&4&0,1,2&1/6,2/3,1/6\\
+P&12&1,2,4,5&1/12,5/12,5/12,1/12\\
+P&9&1,4,7&(17-4c_j-16c_j^2)/27\\\bottomrule
+\end{array}
+\]
+若 $3\mid q$，剩余类 $j$ 须满足 $3\nmid j$。由模逆可取 $h$ 使 $ph\equiv j\pmod q$；若 $3\nmid q$，加适当 $q$ 的倍数使 $h>0,3\nmid h$，否则这一非整除条件由剩余类自动保证。故各相位对应实际正时间 $2\pi h/(3\omega_S)$。前五行由基本角度值检验。最后一行 $c_j=\cos(2\pi j/9)$，有 $\sum c_j=0$、$\sum c_j^2=3/2$、$4c_j^3=3c_j-1/2$，继而 $\sum c_j^3=-3/8$、$\sum c_j^4=9/8$，代入即得总质量一、加权均值零与二阶矩 $1/3$。若 $c_j\le0$，由 $|c_j|\le1$ 得非负权重；若 $c_j>0$，三次恒等式迫使 $c_j\le7/8$，也保证权重为正。
+
+最后对两个强制时钟，相位为 $2\pi n_i/d_i$，$d_i\in\{2,3\}$，$d_i\nmid n_i$。共同实际时刻存在当且仅当 $\omega_2d_2/(\omega_1d_1)=P/Q$ 为既约正分数，且 $d_2\nmid P,d_1\nmid Q$。任意其他整数索引是既约索引的共同正整数倍，故既约索引已经充分必要。
+\end{proof}
+
+\section{任意数量的无权乘积}
+\begin{theorem}\label{thm:unweighted}
+非平凡完全图与完全二部图的无权笛卡尔积具有 UAM，当且仅当所有因子在 $E,T,P,Q,S$ 中，记重数为 $e,t,p,q,s$（$K_4,C_4$ 共计为 $Q$），则 $p\le1$，且 $q\ge1$ 或 $e\ge2$、$t\ge2$、$s\ge1$ 三个计数命题中至多一个成立。所有肯定情形均有至多十二个实际时刻的概率律。
+\end{theorem}
+\begin{proof}
+边缘条件迫使基本因子列表。两个 $P$ 的联合一阶矩等于平方均值 $1/3$ 却要求零，因而 $p\le1$；两个 $E$ 迫使平方均值为零；两个 $T$ 迫使方差为零。三个计数命题分别强制时钟 $t_{\rm obs}=\pi h/4$（$h$ 奇）、$2\pi h/9$（$3\nmid h$）、$2\pi h/(3\sqrt3)$（$3\nmid h$）。前两个因奇偶性不相容，第三个因 $\sqrt3$ 无理而与其余均不相容。
+
+无强制时钟时，最多各一个 $E,T,P$，采用密度
+\[
+g(t)=(1-\cos3t)(1-\tfrac23\cos(2\sqrt2t)).
+\]
+整数频率与 $\sqrt2$ 频率无非平凡交叉关系，正交性给出联合矩，引理\ref{lem:sample}实现有限时间律。仅第一时钟存在时，所有 $Q,E$ 瞬时均匀，剩余 $T$ 余弦取 $\pm1/\sqrt2$，可构造均值 $-1/2$ 的剩余类律。每个对应子网格上的 $P$ 相位步长为 $2\pi\sqrt2$，由消零引理取条件律。仅第二时钟存在时，$T$ 均匀，剩余 $E$ 的余弦跨零，可取均值零的剩余类律，再构造条件 $P$ 律。仅第三时钟存在时，在 $h=1+3j$ 上爪图均匀；$1,1/\sqrt3,\sqrt2/\sqrt3$ 有理线性无关，剩余因子的有限 Fourier 模式无非零混叠，适用同样的密度法。每种情形强制因子的矩阵为常数，活跃矩空间含归一化维数至多 $2\cdot2\cdot3=12$，有限凸组合压缩至至多十二个实际时刻。
+\end{proof}
+
+\section{范围}
+上述分类将无限多个正权重与无权乘积阶数归约为有限矩条件。例如 $K_2^{\square2}\square K_3^{\square2}$ 的每个双因子子乘积均具有 UAM（定理\ref{thm:pairs}），但两个强制时钟同时激活，因此整个乘积不能 UAM（定理\ref{thm:unweighted}）。证明无需图规模枚举或超越数猜想。任意图及多个独立加权因子的完整分类仍待研究。
+
+\appendix
+\section{有理非负多项式证书}\label{app:bernstein}
+十一个稳健型共振正例采用 $x=q\phi,y=p\phi$。证书文件 \nolinkurl{RobustExceptions.lean} 及 \nolinkurl{bernstein_certificates.json} 给出有理系数 $C_j$ 与非负稀疏权重 $W_j$，使
+\[
+\sum_{j=0}^N C_jT_j(z)=\sum_{j=0}^N W_j(1+z)^j(1-z)^{N-j},\qquad z=\cos(h\phi).
+\]
+$T_j$ 为 Chebyshev 多项式，$h$ 为谐波步长。右端在 $[-1,1]$ 非负，密度常数项为一，与 $\cos(iq\phi)\cos(jp\phi)$ 的乘积常数项等于各因子目标矩之积。所有恒等式由 Lean 内核及独立有理 Laurent 多项式程序核查。
+\[
+\begin{array}{cccc}\toprule
+\text{因子对}&p/q&h&N\\\midrule
+P,P&3/1&2&10\\P,P&3/2&2&13\\P,P&4/1&2&14\\P,P&4/3&2&12\\
+P,E&3/1&2&4\\P,E&4/1&2&6\\
+P,T&3/1&1&19\\P,T&4/1&2&13\\P,T&1/2&1&41\\P,T&3/2&1&17\\E,T&1/2&1&11\\\bottomrule
+\end{array}
+\]
+线性规划用于寻找系数，最终证明只依据精确有理恒等式与非负多项式。六个爪图例外由定理\ref{thm:pairs}的显式相位律处理。
+
+\section*{形式化验证与 AI 声明}
+主要有限律定理为 \nolinkurl{elementary_cartesian_iff} 和 \nolinkurl{weighted_elementary_pair_iff}。个别因子规模排除与边缘化另有形式化证明。冻结源码使用 Lean 4.36.0，共49个模块、5880行（含复用394行）；本地全新编译与官方内核重放49个模块均通过，154项显式公理报告仅含标准公理。独立 GitHub Actions 全新复验（52321547335）亦全部通过49个模块及154项公理报告。正文中对任意 Borel 律的排除论证及十二时刻压缩属于解析部分，与有限律形式化陈述区分，未声称所有正文已经形式化。尚无期刊同行评审或穷尽优先权核查。本工作在数学探索、推导、文献检索、形式化、精确计算、验证与写作过程中大量使用 OpenAI ChatGPT（包括 Dot 助手）与 Codex。既有成果保留原作者归属。
+
+\begin{thebibliography}{99}
+\bibitem{BCM} P. Baptista, G. Coutinho and V. Marques, Unexpected averages of mixing matrices, \emph{Quantum Information Processing} 23 (2024), 272. \href{https://doi.org/10.1007/s11128-024-04480-0}{doi:10.1007/s11128-024-04480-0}.
+\bibitem{CG} G. Coutinho and K. Guo, Selected open problems in continuous-time quantum walks, \emph{Special Matrices} 12 (2024), 20240025. \href{https://doi.org/10.1515/spma-2024-0025}{doi:10.1515/spma-2024-0025}.
+\bibitem{KangPath} M. Kang, Arithmetic of Bohr frequencies governs uniform mixing in randomly timed quantum spin chains, preprint (2026), \href{https://arxiv.org/abs/2609.14463}{arXiv:2609.14463}, Theorem S26.
+\bibitem{Cycle} Quantum4242, Uniform average mixing of continuous-time quantum walks on all cycle graphs, anonymous manuscript and Lean development (2026), \href{https://github.com/Quantum4242/cycle-uniform-mixing/tree/b67a943691a2526a4a4fc7a35a07e3ef25ad9aa5}{frozen source}.
+\bibitem{Kuprel} B. Kuprel, Uniform average mixing on paths and parity collisions, AI-assisted manuscript and Lean development (2026), \href{https://github.com/Kuprel/oqm-a60-general/tree/df9d5d993db363c83a0f813be2e1c654da42c686}{frozen source}.
+\bibitem{Kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, preprint (2026), \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017}.
+\bibitem{Viren} S. Viren, Uniform average mixing on paths: computer-assisted certificates and classification up to 63 vertices, preprint (2026), \href{https://arxiv.org/abs/2612.12347v2}{arXiv:2612.12347}.
+\bibitem{Best} A. Best, M. Kliegl, S. Mead-Gluchacki and C. Tamon, Mixing of quantum walks on generalized hypercubes, \href{https://arxiv.org/abs/0808.2382}{arXiv:0808.2382}.
+\bibitem{Godsil} C. Godsil, N. Mullin and A. Roy, Uniform mixing and association schemes, \emph{Electronic Journal of Combinatorics} 24 (2017), P3.22. \href{https://doi.org/10.37236/4745}{doi:10.37236/4745}.
+\bibitem{Carlson} W. Carlson et al., Universal mixing of quantum walk on graphs, \href{https://arxiv.org/abs/quant-ph/0608044}{arXiv:quant-ph/0608044}.
+\end{thebibliography}
+\end{document}
+

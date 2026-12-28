@@ -1,0 +1,6 @@
+.cache/
+*.olean
+*.ilean
+*.aux
+*.log
+!artifacts/*.log
